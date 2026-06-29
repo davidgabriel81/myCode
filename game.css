@@ -1,0 +1,25 @@
+* {
+    width: device-width;
+    background-color: black;
+    color: white;
+}
+body {
+    text-align: center;
+    justify-content: center;
+    gap: 20px;
+    justify-items: center;
+}
+.header {
+    color: aqua; 
+    align-items: center;
+    justify-items: center;
+    padding-top: 5%;
+}
+
+button {
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 15px;
+    gap: 50px;
+}

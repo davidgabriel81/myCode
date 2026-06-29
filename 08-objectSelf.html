@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>belajarjs</title>
+</head>
+<body>
+    <script>
+        const dataMahasiswa= {
+            nama: 'Rudi',
+            umur: 18,
+            Keterangan: {
+                Prodi: 'S1 Informatika',
+                Semester: 1,
+                SKS: 20
+            },
+            fun: function function1() {
+                return 'Beliau adalah mahasiswa kampus ini';
+            }
+        };
+        console.log(`Mahasiswa bernama ${dataMahasiswa.nama} yang berumur ${dataMahasiswa.umur} yang mengambil prodi ${dataMahasiswa.Keterangan.Prodi} sekarang berada di semester ${dataMahasiswa.Keterangan.Semester} dan memiliki jumlah SKS sebanyak ${dataMahasiswa.Keterangan.SKS} merupakan ${dataMahasiswa.fun()}`)
+    </script>
+</body>
+</html>
