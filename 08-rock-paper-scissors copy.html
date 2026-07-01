@@ -16,10 +16,12 @@
             <button onclick="playGame('scissors');">scissors</button>
             <button onclick="resetScore()">Reset Score</button>
         </div>
-    <script>     
-            const score = {
-                wins: 0, 
-                losses: 0, 
+    <script>   
+            /* we load the localStorage from the bottom using .getItem and turn it back to object using JSON.parse*/
+
+            let score = JSON.parse(localStorage.getItem('score')) || {
+                wins: 0,
+                losses: 0,
                 ties: 0
             };
 
@@ -32,9 +34,21 @@
                     score.losses = 0;
                     score.ties = 0;
 
-                    alert(`Reset!`)
+                    localStorage.removeItem('score')
+
+                    alert(`Score has been reset!`)
                     }
             }
+
+            /* try to using ! instead of score === null, cause its gonna be easier to write) this code only for references
+             if (!score) {
+                score = {
+                    wins: 0,
+                    losses: 0,
+                    ties: 0
+                };
+            } */
+
             function playGame(playerMove) {
                     const computerMove = pickComputerMove();
 
@@ -75,6 +89,8 @@
                     } else if (result === 'Tie') {
                         score.ties += 1;
                     }
+                    /*localStorage only support string. So, in this case, we need to turn the object into string using JSON.stringify*/
+                    localStorage.setItem('score', JSON.stringify(score));
 
                     alert(`You picked ${playerMove}. I picked ${computerMove}. ${result}
 Wins: ${score.wins}, Losees: ${score.losses}, Ties: ${score.ties}`);
